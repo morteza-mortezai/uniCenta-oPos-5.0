@@ -1232,19 +1232,20 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
     jBtnStyle = new javax.swing.JButton();
     colourChooser = new com.alee.extended.colorchooser.WebColorPicker();
 
-    setLayout(null);
+    // The title gets its own row above the tabs, so it can never overlap the
+    // tab strip no matter how wide the localized tab labels are.
+    setLayout(new java.awt.BorderLayout());
+    setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 10, 6, 10));
 
-    m_jTitle.setBackground(new java.awt.Color(255, 255, 255));
     m_jTitle.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
     m_jTitle.setForeground(new java.awt.Color(102, 102, 102));
-    m_jTitle.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+    m_jTitle.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
     m_jTitle.setVerticalAlignment(javax.swing.SwingConstants.BOTTOM);
     m_jTitle.setFocusable(false);
     m_jTitle.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
-    m_jTitle.setOpaque(true);
-    m_jTitle.setPreferredSize(new java.awt.Dimension(260, 25));
-    add(m_jTitle);
-    m_jTitle.setBounds(365, 5, 260, 25);
+    m_jTitle.setBorder(javax.swing.BorderFactory.createEmptyBorder(4, 0, 4, 0));
+    m_jTitle.setPreferredSize(new java.awt.Dimension(260, 30));
+    add(m_jTitle, java.awt.BorderLayout.PAGE_START);
 
     jTabbedPane1.setToolTipText("");
     jTabbedPane1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
@@ -2121,8 +2122,7 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
 
     jTabbedPane1.addTab(AppLocal.getIntString("label.button"), jPanel4); // NOI18N
 
-    add(jTabbedPane1);
-    jTabbedPane1.setBounds(10, 10, 630, 420);
+    add(jTabbedPane1, java.awt.BorderLayout.CENTER);
   }// </editor-fold>//GEN-END:initComponents
 
   private void jButtonHTMLActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonHTMLActionPerformed
