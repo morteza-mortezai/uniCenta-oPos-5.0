@@ -41,6 +41,60 @@ Darwin) LIBRARYPATH=/lib/Mac_OS_X;;
 CYGWIN*|MINGW32*) LIBRARYPATH=/lib/Windows/i368-mingw32;;
 esac
 
+# Prefer the JDK in JAVA_HOME: distro JREs are often headless-only (they ship
+# libawt_headless.so but no libawt_xawt.so), which makes the GUI die with
+# java.awt.HeadlessException and the process exit silently.
+if [ -n "$JAVA_HOME" ] && [ -x "$JAVA_HOME/bin/java" ]; then
+    JAVA="$JAVA_HOME/bin/java"
+else
+    JAVA=java
+fi
+
+java_home_of() {
+    "$1" -XshowSettings:properties -version 2>&1 | sed -n 's/.*java.home = //p' | head -1
+}
+
+has_gui_awt() {
+    [ -n "$1" ] \
+        && { [ -e "$1/lib/libawt_xawt.so" ] \
+             || [ -e "$1/lib/libawt_lwawt.dylib" ] \
+             || [ -e "$1/bin/awt.dll" ]; }
+}
+
+JAVA_HOME_DETECTED=`java_home_of "$JAVA"`
+
+# If the selected java is headless, look for a graphical JDK (e.g. one
+# installed by IntelliJ under ~/.jdks) instead of failing straight away.
+if ! has_gui_awt "$JAVA_HOME_DETECTED"; then
+    FOUND_GUI_JAVA=""
+    # Search user-installed JDKs first, then the distro/other locations.
+    for JDK_DIR in "$HOME/.jdks" /usr/lib/jvm /opt/java; do
+        [ -d "$JDK_DIR" ] || continue
+        CANDIDATES=`ls -1d "$JDK_DIR"/*/bin/java 2>/dev/null | sort -r`
+        for CANDIDATE in $CANDIDATES; do
+            [ -x "$CANDIDATE" ] || continue
+            CANDIDATE_HOME=`java_home_of "$CANDIDATE"`
+            if has_gui_awt "$CANDIDATE_HOME"; then
+                FOUND_GUI_JAVA="$CANDIDATE"
+                break
+            fi
+        done
+        [ -n "$FOUND_GUI_JAVA" ] && break
+    done
+    if [ -n "$FOUND_GUI_JAVA" ]; then
+        echo "NOTE: $JAVA is headless; using $FOUND_GUI_JAVA instead." >&2
+        JAVA="$FOUND_GUI_JAVA"
+        JAVA_HOME_DETECTED=`java_home_of "$JAVA"`
+    fi
+fi
+
+if ! has_gui_awt "$JAVA_HOME_DETECTED"; then
+    echo "ERROR: $JAVA is a headless Java runtime (no graphical AWT library in $JAVA_HOME_DETECTED)." >&2
+    echo "       The POS needs a JDK with graphical support. For example:" >&2
+    echo "       JAVA_HOME=\$HOME/.jdks/temurin-21 ./start.sh" >&2
+    exit 1
+fi
+
 # start uniCenta oPOS
 # --add-opens is required on Java 17+ because WebLaF/XStream use reflection
 # on JDK internal classes that are strongly encapsulated since Java 17.
@@ -55,4 +109,4 @@ JAVA_OPTS="--add-opens java.base/java.util=ALL-UNNAMED \
  --add-opens java.desktop/javax.swing=ALL-UNNAMED \
  --add-opens java.desktop/java.awt=ALL-UNNAMED"
 
-java $JAVA_OPTS -cp $CP -Xms512m -Xmx1024m -splash:unicenta_splash_dark.png -Djava.library.path=$DIRNAME$LIBRARYPATH -Ddirname.path=$DIRNAME/ com.unicenta.pos.forms.StartPOS
+"$JAVA" $JAVA_OPTS -cp $CP -Xms512m -Xmx1024m -splash:unicenta_splash_dark.png -Djava.library.path=$DIRNAME$LIBRARYPATH -Ddirname.path=$DIRNAME/ com.unicenta.pos.forms.StartPOS

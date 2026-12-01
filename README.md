@@ -52,7 +52,7 @@ uniCenta oPOS is an enterprise-level point of sale system with a touch-friendly 
 
 ### Requirements
 
-- JDK 11 or newer (the build and startup are verified with JDK 21)
+- A full JDK, version 11 or newer (the build and startup are verified with JDK 21). A headless JRE is not enough: the GUI needs `libawt_xawt.so`, otherwise startup aborts with `java.awt.HeadlessException`.
 - Maven 3.6+
 - A database. Embedded Apache Derby works out of the box; MariaDB, MySQL, PostgreSQL and SQLite are also supported (create a schema named `unicentaopos`).
 
@@ -74,7 +74,16 @@ cd target
 start.bat      # Windows
 ```
 
+`start.sh` uses `$JAVA_HOME/bin/java` when `JAVA_HOME` is set, and otherwise falls back to `java` on your `PATH`:
+
+```bash
+export JAVA_HOME="$HOME/.jdks/temurin-21"   # example: a JDK with GUI support
+./start.sh
+```
+
 On first start a database configuration wizard is shown; the connection settings are stored in `~/unicentaopos.properties`.
+
+> If you get `Permission denied`, the scripts are missing their executable bit (this happens when a checkout or archive does not preserve file modes). Fix it with `chmod +x start.sh configure.sh`, or run them through the shell: `sh start.sh`.
 
 > Note: `java -jar ./target/unicentaopos.jar` starts the main class, but without the `--add-opens` flags and the `locales/` and `reports/` classpath entries it will fail or show an incomplete UI. Use `start.sh` / `start.bat` instead.
 
