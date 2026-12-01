@@ -6,57 +6,57 @@
 [![License: GPL v3](https://img.shields.io/badge/license-GPL%20v3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![codecov](https://codecov.io/gh/geertvanzoest/unicenta-opos/graph/badge.svg)](https://codecov.io/gh/geertvanzoest/unicenta-opos)
 
-Commercial-grade open source kassasysteem voor retail en horeca. Gebruikt door duizenden retailers, bars, cafés, restaurants en winkels wereldwijd.
+Commercial-grade open source point of sale system for retail and hospitality. Used by thousands of retailers, bars, cafés, restaurants and shops worldwide.
 
-> **Fork status**: dit is een fork van [uniCenta oPOS](https://sourceforge.net/projects/unicentaopos/) (versie 5.0) voor eigen aanpassingen door [HSC Jeka](https://www.hscjeka.nl/).
+> **Fork status**: this is a fork of [uniCenta oPOS](https://sourceforge.net/projects/unicentaopos/) (version 5.0) for customizations by [HSC Jeka](https://www.hscjeka.nl/).
 
-## Overzicht
+## Overview
 
-uniCenta oPOS is een enterprise-level Point of Sale systeem met een touch-friendly interface, gebouwd in Java 11 met JavaFX. Het ondersteunt meerdere databases, betaalmethoden en is volledig configureerbaar voor zowel retail als horeca-omgevingen.
+uniCenta oPOS is an enterprise-level point of sale system with a touch-friendly interface, built in Java 11 with JavaFX. It supports multiple databases and payment methods, and is fully configurable for both retail and hospitality environments.
 
-## Kernfunctionaliteit
+## Core features
 
-| Module | Omschrijving |
-| ------ | ------------ |
-| **Verkoop** | Touch-friendly verkoopscherm, bonnen, kortingen, retouren |
-| **Voorraadbeheer** | Producten, categorieën, attributen, bundles, leveranciers |
-| **Klanten** | Klantenbeheer, loyaliteit, schuldbeheer, prepaid |
-| **Medewerkers** | Rollen, rechten, kassaafsluiting per medewerker |
-| **Rapportage** | JasperReports-gebaseerde rapporten (verkoop, voorraad, BTW) |
-| **Restaurant-modus** | Tafelbeheer, gasten, Remote Order Display, keukenbonnen |
-| **Betalingen** | Contant, pin, vouchers, multi-payment, WooCommerce |
-| **API's** | Customer API, Order API, Product API, WooCommerce-integratie |
+| Module | Description |
+| ------ | ----------- |
+| **Sales** | Touch-friendly sales screen, receipts, discounts, returns |
+| **Inventory** | Products, categories, attributes, bundles, suppliers |
+| **Customers** | Customer management, loyalty, debt management, prepaid |
+| **Employees** | Roles, permissions, cash drawer close per employee |
+| **Reporting** | JasperReports-based reports (sales, inventory, VAT) |
+| **Restaurant mode** | Table management, guests, Remote Order Display, kitchen tickets |
+| **Payments** | Cash, debit card, vouchers, multi-payment, WooCommerce |
+| **APIs** | Customer API, Order API, Product API, WooCommerce integration |
 
 ## Tech stack
 
-| Laag | Technologie |
-| ---- | ----------- |
-| **Taal** | Java 11 |
+| Layer | Technology |
+| ----- | ---------- |
+| **Language** | Java 11 |
 | **UI** | JavaFX 11, Swing, FlatLaf (modern look & feel) |
 | **Build** | Maven |
 | **Database** | MariaDB, MySQL, PostgreSQL, Apache Derby, SQLite |
-| **Rapportage** | JasperReports 6.4 |
-| **Grafieken** | JFreeChart |
+| **Reporting** | JasperReports 6.4 |
+| **Charts** | JFreeChart |
 | **Barcodes** | Barcode4J (EAN, UPC) |
-| **Hardware** | JavaPOS (printers, kassalades, weegschalen, scanners) |
-| **Serieel** | RxTx (seriële poorten) |
+| **Hardware** | JavaPOS (printers, cash drawers, scales, scanners) |
+| **Serial** | RxTx (serial ports) |
 | **Logging** | Logback/SLF4J |
 
-## Ondersteunde platformen
+## Supported platforms
 
 - Windows
 - Linux (Debian/Ubuntu)
 - macOS
 
-## Aan de slag
+## Getting started
 
-### Vereisten
+### Requirements
 
-- Java 11 (JDK)
+- JDK 11 or newer (the build and startup are verified with JDK 21)
 - Maven 3.6+
-- MariaDB of MySQL (schema `unicentaopos` aanmaken)
+- A database. Embedded Apache Derby works out of the box; MariaDB, MySQL, PostgreSQL and SQLite are also supported (create a schema named `unicentaopos`).
 
-### Bouwen
+### Build
 
 ```bash
 git clone git@github.com:geertvanzoest/unicenta-opos.git
@@ -64,46 +64,70 @@ cd unicenta-opos
 mvn clean package
 ```
 
-### Starten
+### Run
+
+Always start the application through the generated launch scripts. They add the `--add-opens` flags required on Java 17+ (WebLaF/XStream use reflection on JDK internals) and put `locales/` and `reports/` on the classpath:
 
 ```bash
-java -jar ./target/unicentaopos.jar
+cd target
+./start.sh     # Linux / macOS
+start.bat      # Windows
 ```
 
-Bij de eerste start wordt de database-configuratie wizard getoond.
+On first start a database configuration wizard is shown; the connection settings are stored in `~/unicentaopos.properties`.
 
-## Projectstructuur
+> Note: `java -jar ./target/unicentaopos.jar` starts the main class, but without the `--add-opens` flags and the `locales/` and `reports/` classpath entries it will fail or show an incomplete UI. Use `start.sh` / `start.bat` instead.
+
+### Configuration
+
+The configuration tool lets you edit database connections, station settings, printers and payment types:
+
+```bash
+cd target
+./configure.sh   # Linux / macOS
+configure.bat    # Windows
+```
+
+### Tests
+
+```bash
+mvn test                                        # All tests
+mvn test -Dtest=ClassName                       # A single test class
+open target/site/jacoco/index.html              # Coverage report (after mvn test)
+```
+
+## Project structure
 
 ```text
 src/
 ├── main/
 │   ├── java/com/unicenta/
-│   │   ├── pos/           # POS kernmodules (sales, forms, panels)
-│   │   ├── basic/         # Basisklassen en utilities
-│   │   ├── beans/         # UI-componenten (JavaBeans)
-│   │   ├── data/          # Databasetoegang en datamodellen
-│   │   ├── editor/        # Editors voor producten, klanten, etc.
-│   │   ├── format/        # Formattering en conversie
+│   │   ├── pos/           # POS core modules (sales, forms, panels)
+│   │   ├── basic/         # Base classes and utilities
+│   │   ├── beans/         # UI components (JavaBeans)
+│   │   ├── data/          # Database access and data models
+│   │   ├── editor/        # Editors for products, customers, etc.
+│   │   ├── format/        # Formatting and conversion
 │   │   └── orderpop/      # Remote Order Display
 │   └── resources/
-│       └── com/unicenta/  # Rapporten, templates, lokalisaties
+│       └── com/unicenta/  # Reports, templates, localizations
 ├── other/
-│   ├── Configs/           # Betalingsconfiguraties
-│   ├── Templates/         # Bonsjablonen (US-varianten)
-│   ├── license/           # Licentiebestand
-│   └── Windows|Linux|Mac_OS_X/  # Platform-specifieke libraries
-├── scripts/               # Database scripts
+│   ├── Configs/           # Payment configurations
+│   ├── Templates/         # Receipt templates (US variants)
+│   ├── license/           # License file
+│   └── Windows|Linux|Mac_OS_X/  # Platform-specific libraries
+├── scripts/               # Start and configuration scripts
 └── test/                  # Unit tests
 ```
 
 ## Upstream
 
 - **Website**: <https://unicenta.com>
-- **Broncode (origineel)**: <https://sourceforge.net/projects/unicentaopos/>
+- **Source code (original)**: <https://sourceforge.net/projects/unicentaopos/>
 - **Changelog**: <https://unicenta.com/support/changelog-unicenta-opos/>
 
-## Licentie
+## License
 
-Dit project is gelicentieerd onder de [GNU General Public License v3.0](LICENSE) — zie het LICENSE bestand voor details.
+This project is licensed under the [GNU General Public License v3.0](LICENSE) — see the LICENSE file for details.
 
-Copyright 2009-2023 uniCenta. Fork-aanpassingen door HSC Jeka.
+Copyright 2009-2023 uniCenta. Fork modifications by HSC Jeka.
