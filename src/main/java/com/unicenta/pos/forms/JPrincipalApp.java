@@ -98,6 +98,8 @@ public class JPrincipalApp extends javax.swing.JPanel implements AppUserView {
 
     m_principalnotificator = new JLabel();
     m_principalnotificator.applyComponentOrientation(getComponentOrientation());
+    m_principalnotificator.setHorizontalAlignment(javax.swing.SwingConstants.LEADING);
+    m_principalnotificator.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 5, 0, 5));
     m_principalnotificator.setText(m_appuser.getName());
     m_principalnotificator.setIcon(m_appuser.getIcon());
 

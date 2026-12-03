@@ -1018,7 +1018,9 @@ public class JRootApp extends JPanel implements AppView, DeviceMonitorEventListe
 
     jLabel2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
     jLabel2.setForeground(new java.awt.Color(102, 102, 102));
-    jLabel2.setPreferredSize(new java.awt.Dimension(180, 34));
+    jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.LEADING);
+    jLabel2.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 5, 0, 5));
+    jLabel2.setPreferredSize(new java.awt.Dimension(220, 34));
     m_jPanelTitle.add(jLabel2, java.awt.BorderLayout.LINE_START);
 
     add(m_jPanelTitle, java.awt.BorderLayout.NORTH);
@@ -1170,8 +1172,10 @@ public class JRootApp extends JPanel implements AppView, DeviceMonitorEventListe
     serverMonitor.setStringPainted(true);
     panelTask.add(serverMonitor);
 
-    m_jPanelDown.add(panelTask, java.awt.BorderLayout.LINE_START);
-    m_jPanelDown.add(jPanel3, java.awt.BorderLayout.LINE_END);
+    jPanel3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 5, 2));
+
+    m_jPanelDown.add(panelTask, java.awt.BorderLayout.WEST);
+    m_jPanelDown.add(jPanel3, java.awt.BorderLayout.EAST);
 
     add(m_jPanelDown, java.awt.BorderLayout.SOUTH);
   }// </editor-fold>//GEN-END:initComponents

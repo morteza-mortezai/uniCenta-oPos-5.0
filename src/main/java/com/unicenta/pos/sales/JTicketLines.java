@@ -99,6 +99,16 @@ public class JTicketLines extends javax.swing.JPanel {
         Font f = new Font("Arial", Font.BOLD, 14);
         JTableHeader header = m_jTicketTable.getTableHeader();
         header.setFont(f);
+        final ColumnTicket[] headerColumns = acolumns;
+        DefaultTableCellRenderer headerRenderer = new DefaultTableCellRenderer();
+        headerRenderer.setFont(f);
+        header.setDefaultRenderer((table, value, isSelected, hasFocus, row, column) -> {
+            Component c = headerRenderer.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+            if (c instanceof JLabel && column >= 0 && column < headerColumns.length) {
+                ((JLabel) c).setHorizontalAlignment(headerColumns[column].align);
+            }
+            return c;
+        });
       
 /*
  * Starting point for SORTING the current table model & view

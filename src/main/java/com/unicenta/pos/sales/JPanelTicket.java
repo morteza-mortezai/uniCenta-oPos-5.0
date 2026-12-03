@@ -2693,7 +2693,7 @@ public abstract class JPanelTicket extends JPanel implements JPanelView, BeanFac
     jPanel4.add(filler2, java.awt.BorderLayout.LINE_START);
 
     m_jTicketId.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-    m_jTicketId.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+    m_jTicketId.setHorizontalAlignment(javax.swing.SwingConstants.LEADING);
     m_jTicketId.setVerticalAlignment(javax.swing.SwingConstants.TOP);
     m_jTicketId.setOpaque(true);
     m_jTicketId.setPreferredSize(new java.awt.Dimension(300, 40));
