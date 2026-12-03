@@ -2777,7 +2777,7 @@ public abstract class JPanelTicket extends JPanel implements JPanelView, BeanFac
     m_jPanEntries.setPreferredSize(new java.awt.Dimension(300, 350));
     m_jPanEntries.setLayout(new javax.swing.BoxLayout(m_jPanEntries, javax.swing.BoxLayout.Y_AXIS));
 
-    m_jNumberKeys.setMinimumSize(new java.awt.Dimension(300, 300));
+    m_jNumberKeys.setMinimumSize(new java.awt.Dimension(250, 250));
     m_jNumberKeys.setPreferredSize(new java.awt.Dimension(250, 250));
     m_jNumberKeys.addJNumberEventListener(new com.unicenta.beans.JNumberEventListener() {
       public void keyPerformed(com.unicenta.beans.JNumberEvent evt) {
