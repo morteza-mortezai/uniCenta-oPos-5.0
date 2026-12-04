@@ -271,7 +271,7 @@ public class PaymentsModel {
          
          // added by janar153 @ 29.12.2013
         // removed lines list
-        SimpleDateFormat ndf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        SimpleDateFormat ndf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US);
         String startDateFormatted = ndf.format(app.getActiveCashDateStart());
         List removedLines = new StaticSentence(app.getSession()
             , "SELECT lineremoved.NAME, lineremoved.TICKETID, lineremoved.PRODUCTNAME, SUM(lineremoved.UNITS) AS TOTAL_UNITS  "
@@ -428,7 +428,7 @@ public class PaymentsModel {
      * @return
      */
     public String getDateStartDerby(){
-        SimpleDateFormat ndf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        SimpleDateFormat ndf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US);
         return ndf.format(m_dDateStart);
     }
     

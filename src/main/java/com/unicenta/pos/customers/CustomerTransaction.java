@@ -195,7 +195,7 @@ public class CustomerTransaction {
         String customerId = dr.getString(7);
 
 
-        SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd hh:mm:ss");
+        SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd hh:mm:ss", java.util.Locale.US);
         Date date = null;
         try {
           date = formatter.parse(dateValue);

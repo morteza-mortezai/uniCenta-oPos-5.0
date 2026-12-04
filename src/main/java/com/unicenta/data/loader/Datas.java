@@ -80,7 +80,7 @@ public abstract class Datas {
      */
     public final static Datas NULL = new DatasNULL();
 
-    private static DateFormat tsf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS");
+    private static DateFormat tsf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS", java.util.Locale.US);
 
     /**
      * Creates a new instance of Datas

@@ -23,7 +23,9 @@ import com.unicenta.basic.BasicException;
 import com.unicenta.data.gui.ComboBoxValModel;
 import com.unicenta.data.user.DirtyManager;
 import com.unicenta.data.user.EditorRecord;
+import com.unicenta.format.CalendarMode;
 import com.unicenta.format.Formats;
+import com.unicenta.format.JalaliDateUtils;
 import com.unicenta.pos.customers.CustomerInfo;
 import com.unicenta.pos.customers.DataLogicCustomers;
 import com.unicenta.pos.customers.JCustomerFinder;
@@ -44,6 +46,7 @@ import java.util.UUID;
 public final class VoucherEditor extends javax.swing.JPanel implements EditorRecord {
 
     private static final DateFormat m_simpledate = new SimpleDateFormat("MM-yy");
+    private static final String VOUCHER_DATE_PATTERN = "MM-yy";
     private Object id;
     private final DataLogicCustomers dlCustomers;
     private final DataLogicSystem dlSystem;
@@ -410,7 +413,10 @@ private void jButtonPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-
 
         try {
             result = "VO-";
-            String date = m_simpledate.format(new Date());
+            String date = Formats.getCalendarMode() == CalendarMode.JALALI
+                    ? JalaliDateUtils.format(new Date(), VOUCHER_DATE_PATTERN,
+                            Formats.isPersianDigits(), Formats.getCalendarTimeZone())
+                    : m_simpledate.format(new Date());
             result = result + date;
             String lastNumber= (String)dlCustomers.getVoucherNumber().find(result);
             int newNumber = 1 ;

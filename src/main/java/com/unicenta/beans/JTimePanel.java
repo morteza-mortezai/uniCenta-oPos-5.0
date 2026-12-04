@@ -27,6 +27,9 @@ import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.GregorianCalendar;
+import com.unicenta.format.CalendarMode;
+import com.unicenta.format.Formats;
+import com.unicenta.format.JalaliDateUtils;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -52,7 +55,9 @@ public class JTimePanel extends javax.swing.JPanel {
      */
     public final static int BUTTONS_MINUTE = 2;
     
-    private DateFormat fmtTime = DateFormat.getTimeInstance(DateFormat.SHORT);
+    private DateFormat fmtTime = Formats.getCalendarMode() == CalendarMode.JALALI
+            ? new SimpleDateFormat("HH:mm")
+            : DateFormat.getTimeInstance(DateFormat.SHORT);
     
     private JClockPanel m_jclock;
     private Date m_dMinDate;
@@ -93,46 +98,45 @@ public class JTimePanel extends javax.swing.JPanel {
         
         
         GregorianCalendar c;
-        DateFormat f = new SimpleDateFormat("H:mm");
 
         ActionListener dateclick = new DateClick(); 
         
         if ((iButtons & BUTTONS_HOUR) > 0) {
             c = new GregorianCalendar(1900, 0, 0, 1, 0);
-            m_jbtnplushour = new JButtonDate(f.format(c.getTime()), new ImageIcon(getClass().getResource("/com/unicenta/images/2rightarrow.png")), dateclick);
+            m_jbtnplushour = new JButtonDate(formatTime(c.getTime()), new ImageIcon(getClass().getResource("/com/unicenta/images/2rightarrow.png")), dateclick);
             m_jactions.add(m_jbtnplushour);
         }
         
         if ((iButtons & BUTTONS_MINUTE) > 0) {
             c = new GregorianCalendar(1900, 0, 0, 0, 15);
-            m_jbtnplusfifteen = new JButtonDate(f.format(c.getTime()), new ImageIcon(getClass().getResource("/com/unicenta/images/1rightarrow.png")), dateclick);
+            m_jbtnplusfifteen = new JButtonDate(formatTime(c.getTime()), new ImageIcon(getClass().getResource("/com/unicenta/images/1rightarrow.png")), dateclick);
             m_jactions.add(m_jbtnplusfifteen);
         }
         
         if ((iButtons & BUTTONS_MINUTE) > 0) {
             c = new GregorianCalendar(1900, 0, 0, 0, 1);
-            m_jbtnplusminute = new JButtonDate(f.format(c.getTime()), new ImageIcon(getClass().getResource("/com/unicenta/images/1rightarrow.png")), dateclick);
+            m_jbtnplusminute = new JButtonDate(formatTime(c.getTime()), new ImageIcon(getClass().getResource("/com/unicenta/images/1rightarrow.png")), dateclick);
             m_jactions.add(m_jbtnplusminute);
         }
 //        c = new GregorianCalendar(1900, 0, 0, 0, 0);
-//        m_jbtnmidnight = new JButtonDate(f.format(c.getTime()), dateclick);
+//        m_jbtnmidnight = new JButtonDate(formatTime(c.getTime()), dateclick);
 //        m_jactions.add(m_jbtnmidnight);
 
         if ((iButtons & BUTTONS_MINUTE) > 0) {
             c = new GregorianCalendar(1900, 0, 0, 0, 1);
-            m_jbtnminusminute = new JButtonDate(f.format(c.getTime()), new ImageIcon(getClass().getResource("/com/unicenta/images/1leftarrow.png")), dateclick);
+            m_jbtnminusminute = new JButtonDate(formatTime(c.getTime()), new ImageIcon(getClass().getResource("/com/unicenta/images/1leftarrow.png")), dateclick);
             m_jactions.add(m_jbtnminusminute);
         }
         
         if ((iButtons & BUTTONS_MINUTE) > 0) {
             c = new GregorianCalendar(1900, 0, 0, 0, 15);
-            m_jbtnminusfifteen = new JButtonDate(f.format(c.getTime()), new ImageIcon(getClass().getResource("/com/unicenta/images/1leftarrow.png")), dateclick);
+            m_jbtnminusfifteen = new JButtonDate(formatTime(c.getTime()), new ImageIcon(getClass().getResource("/com/unicenta/images/1leftarrow.png")), dateclick);
             m_jactions.add(m_jbtnminusfifteen);
         }
         
         if ((iButtons & BUTTONS_HOUR) > 0) {
             c = new GregorianCalendar(1900, 0, 0, 1, 0);
-            m_jbtnminushour = new JButtonDate(f.format(c.getTime()), new ImageIcon(getClass().getResource("/com/unicenta/images/2leftarrow.png")), dateclick);
+            m_jbtnminushour = new JButtonDate(formatTime(c.getTime()), new ImageIcon(getClass().getResource("/com/unicenta/images/2leftarrow.png")), dateclick);
             m_jactions.add(m_jbtnminushour);
         }
         
@@ -274,14 +278,14 @@ public class JTimePanel extends javax.swing.JPanel {
             
             if (m_jclock.getPeriod() > 0L) {
                 // damos el periodo
-                m_jlblTime.setText(fmtTime.format(dDate));
-                m_jlblTime2.setText(fmtTime.format(new Date(dDate.getTime() + m_jclock.getPeriod())));
+                m_jlblTime.setText(formatTime(dDate));
+                m_jlblTime2.setText(formatTime(new Date(dDate.getTime() + m_jclock.getPeriod())));
                 m_jlblSeparator.setVisible(true);
                 m_jlblTime2.setVisible(true);
                 m_jtime.revalidate();
             } else {
                 // es una hora normal
-                m_jlblTime.setText(fmtTime.format(dDate));
+                m_jlblTime.setText(formatTime(dDate));
                 m_jlblSeparator.setVisible(false);
                 m_jlblTime2.setVisible(false);
                 m_jtime.revalidate();
@@ -291,6 +295,13 @@ public class JTimePanel extends javax.swing.JPanel {
         m_jclock.setEnabled(isEnabled());        
     }
     
+    private String formatTime(Date date) {
+        String formatted = fmtTime.format(date);
+        return Formats.getCalendarMode() == CalendarMode.JALALI && Formats.isPersianDigits()
+                ? JalaliDateUtils.toPersianDigits(formatted)
+                : formatted;
+    }
+
     private class DateClick implements ActionListener {
 
         @Override

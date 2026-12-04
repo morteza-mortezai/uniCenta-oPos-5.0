@@ -52,6 +52,8 @@ public class JPanelConfigLocale extends javax.swing.JPanel implements PanelConfi
         jcboDate.addActionListener(dirty);
         jcboTime.addActionListener(dirty);
         jcboDatetime.addActionListener(dirty);
+        jcboCalendar.addActionListener(dirty);
+        jcboCalendarDigits.addActionListener(dirty);
         
         List<Locale> availablelocales = new ArrayList<>();
         availablelocales.addAll(Arrays.asList(Locale.getAvailableLocales())); // Available java locales
@@ -76,16 +78,41 @@ public class JPanelConfigLocale extends javax.swing.JPanel implements PanelConfi
         jcboCurrency.addItem(DEFAULT_VALUE);
         jcboCurrency.addItem("\u00A4 #0.00");
         jcboCurrency.addItem("'$' #,##0.00");
+        jcboCurrency.addItem("# تومان");
+        jcboCurrency.addItem("#,##0 تومان");
         
         jcboPercent.addItem(DEFAULT_VALUE);
         jcboPercent.addItem("#,##0.##%");
         
         jcboDate.addItem(DEFAULT_VALUE);
+        jcboDate.addItem("dd MMM yyyy");
+        jcboDate.addItem("yyyy/MM/dd");
+        jcboDate.addItem("dd/MM/yyyy");
+        jcboDate.addItem("MM/dd/yyyy");
+        jcboDate.addItem("yyyy-MM-dd");
+        jcboDate.addItem("dd-MM-yyyy");
+        jcboDate.addItem("dd.MM.yyyy");
         
         jcboTime.addItem(DEFAULT_VALUE);
+        jcboTime.addItem("HH:mm:ss");
+        jcboTime.addItem("HH:mm");
+        jcboTime.addItem("hh:mm:ss a");
+        jcboTime.addItem("h:mm:ss a");
         
         jcboDatetime.addItem(DEFAULT_VALUE);
-               
+        jcboDatetime.addItem("dd MMM yyyy HH:mm:ss");
+        jcboDatetime.addItem("yyyy/MM/dd HH:mm:ss");
+        jcboDatetime.addItem("dd/MM/yyyy HH:mm:ss");
+        jcboDatetime.addItem("MM/dd/yyyy HH:mm:ss");
+        jcboDatetime.addItem("yyyy-MM-dd HH:mm:ss");
+        jcboDatetime.addItem("dd-MM-yyyy HH:mm:ss");
+        jcboDatetime.addItem("dd.MM.yyyy HH:mm:ss");
+
+        jcboCalendar.addItem("gregorian");
+        jcboCalendar.addItem("jalali");
+
+        jcboCalendarDigits.addItem("persian");
+        jcboCalendarDigits.addItem("latin");
     }
 
     private void addLocale(List<Locale> ll, Locale l) {
@@ -143,7 +170,14 @@ public class JPanelConfigLocale extends javax.swing.JPanel implements PanelConfi
         jcboDate.setSelectedItem(writeWithDefault(config.getProperty("format.date")));
         jcboTime.setSelectedItem(writeWithDefault(config.getProperty("format.time")));
         jcboDatetime.setSelectedItem(writeWithDefault(config.getProperty("format.datetime")));
-               
+
+        String calendar = config.getProperty("format.calendar");
+        jcboCalendar.setSelectedItem(
+                calendar == null || calendar.trim().isEmpty() ? "jalali" : calendar);
+        String digits = config.getProperty("format.calendar.digits");
+        jcboCalendarDigits.setSelectedItem(
+                digits == null || digits.trim().isEmpty() ? "persian" : digits);
+
         dirty.setDirty(false);
     }
     
@@ -172,6 +206,8 @@ public class JPanelConfigLocale extends javax.swing.JPanel implements PanelConfi
         config.setProperty("format.date", readWithDefault(jcboDate.getSelectedItem()));
         config.setProperty("format.time", readWithDefault(jcboTime.getSelectedItem()));
         config.setProperty("format.datetime", readWithDefault(jcboDatetime.getSelectedItem()));
+        config.setProperty("format.calendar", String.valueOf(jcboCalendar.getSelectedItem()));
+        config.setProperty("format.calendar.digits", String.valueOf(jcboCalendarDigits.getSelectedItem()));
         
         dirty.setDirty(false);
     }
@@ -234,6 +270,10 @@ public class JPanelConfigLocale extends javax.swing.JPanel implements PanelConfi
         jcboTime = new javax.swing.JComboBox();
         jLabel8 = new javax.swing.JLabel();
         jcboDatetime = new javax.swing.JComboBox();
+        jLabel9 = new javax.swing.JLabel();
+        jcboCalendar = new javax.swing.JComboBox();
+        jLabel10 = new javax.swing.JLabel();
+        jcboCalendarDigits = new javax.swing.JComboBox();
 
         setMinimumSize(new java.awt.Dimension(0, 0));
         setOpaque(false);
@@ -305,6 +345,20 @@ public class JPanelConfigLocale extends javax.swing.JPanel implements PanelConfi
         jcboDatetime.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jcboDatetime.setPreferredSize(new java.awt.Dimension(0, 30));
 
+        jLabel9.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabel9.setText(AppLocal.getIntString("label.calendar")); // NOI18N
+        jLabel9.setPreferredSize(new java.awt.Dimension(150, 30));
+
+        jcboCalendar.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jcboCalendar.setPreferredSize(new java.awt.Dimension(0, 30));
+
+        jLabel10.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabel10.setText(AppLocal.getIntString("label.calendar.digits")); // NOI18N
+        jLabel10.setPreferredSize(new java.awt.Dimension(150, 30));
+
+        jcboCalendarDigits.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jcboCalendarDigits.setPreferredSize(new java.awt.Dimension(0, 30));
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -316,6 +370,14 @@ public class JPanelConfigLocale extends javax.swing.JPanel implements PanelConfi
                         .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(jcboDatetime, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jcboCalendar, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jcboCalendarDigits, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -381,6 +443,14 @@ public class JPanelConfigLocale extends javax.swing.JPanel implements PanelConfi
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jcboDatetime, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jcboCalendar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jcboCalendarDigits, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(100, Short.MAX_VALUE))
         );
 
@@ -411,7 +481,11 @@ public class JPanelConfigLocale extends javax.swing.JPanel implements PanelConfi
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
+    private javax.swing.JLabel jLabel10;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JComboBox jcboCalendar;
+    private javax.swing.JComboBox jcboCalendarDigits;
     private javax.swing.JComboBox jcboCurrency;
     private javax.swing.JComboBox jcboDate;
     private javax.swing.JComboBox jcboDatetime;

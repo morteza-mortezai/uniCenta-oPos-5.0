@@ -22,6 +22,7 @@ package com.unicenta.format;
 import java.text.*;
 import com.unicenta.basic.BasicException;
 import java.util.Date;
+import java.util.TimeZone;
 
 /**
  *
@@ -53,6 +54,14 @@ public abstract class Formats {
    
     private static final DateFormat m_hourminformat = new SimpleDateFormat("H:mm:ss");
     private static final DateFormat m_simpledate = new SimpleDateFormat("dd-MM-yyyy");
+
+    private static CalendarMode m_calendarMode = CalendarMode.GREGORIAN;
+    private static boolean m_persianDigits = true;
+    private static boolean m_printPersianDigits = true;
+    private static TimeZone m_calendarTimeZone = TimeZone.getDefault();
+    private static String m_datePattern;
+    private static String m_timePattern;
+    private static String m_datetimePattern;
     /** Creates a new instance of Formats */
 
     
@@ -140,7 +149,7 @@ public abstract class Formats {
      */
     public static void setCurrencyPattern(String pattern) {
         if (pattern == null || pattern.equals("")) {
-            m_currencyformat = NumberFormat.getCurrencyInstance();
+            m_currencyformat = new DecimalFormat("# تومان");
         } else {
             m_currencyformat = new DecimalFormat(pattern);
         }
@@ -159,12 +168,114 @@ public abstract class Formats {
     }
 
     /**
+     * Sets the presentation calendar. Unknown or empty values keep the
+     * Gregorian calendar; the shipped configuration defaults to Jalali.
+     *
+     * @param mode {@code "gregorian"} or {@code "jalali"}
+     */
+    public static void setCalendarMode(String mode) {
+        m_calendarMode = CalendarMode.fromConfig(mode);
+        refreshDateFormats();
+    }
+
+    /**
+     * Sets the presentation calendar.
+     *
+     * @param mode calendar mode, {@code null} means Gregorian
+     */
+    public static void setCalendarMode(CalendarMode mode) {
+        m_calendarMode = mode == null ? CalendarMode.GREGORIAN : mode;
+        refreshDateFormats();
+    }
+
+    private static void refreshDateFormats() {
+        setDatePattern(m_datePattern);
+        setTimePattern(m_timePattern);
+        setDateTimePattern(m_datetimePattern);
+    }
+
+    /**
+     * @return the current presentation calendar
+     */
+    public static CalendarMode getCalendarMode() {
+        return m_calendarMode;
+    }
+
+    /**
+     * Selects Persian or Latin digits for Jalali output. Parsing always accepts
+     * both styles.
+     *
+     * @param digits {@code "persian"} or {@code "latin"}; empty means Persian
+     */
+    public static void setCalendarDigits(String digits) {
+        m_persianDigits = digits == null
+                || digits.trim().isEmpty()
+                || "persian".equalsIgnoreCase(digits.trim());
+        refreshDateFormats();
+    }
+
+    /**
+     * @return whether Jalali output uses Persian digits
+     */
+    public static boolean isPersianDigits() {
+        return m_persianDigits;
+    }
+
+    /**
+     * Selects Persian or Latin digits for printed output. This is separate from
+     * the on-screen digits because many ESC/POS printers cannot render Persian
+     * digits.
+     *
+     * @param digits {@code "persian"} or {@code "latin"}; empty means Persian
+     */
+    public static void setPrintDigits(String digits) {
+        m_printPersianDigits = digits == null
+                || digits.trim().isEmpty()
+                || "persian".equalsIgnoreCase(digits.trim());
+    }
+
+    /**
+     * @return whether printed output keeps Persian digits
+     */
+    public static boolean isPrintPersianDigits() {
+        return m_printPersianDigits;
+    }
+
+    /**
+     * Sets the time zone used for Jalali presentation and parsing.
+     *
+     * @param timeZoneId a time zone id such as {@code Asia/Tehran}; empty means
+     *                   the JVM default
+     */
+    public static void setCalendarTimeZone(String timeZoneId) {
+        if (timeZoneId == null || timeZoneId.trim().isEmpty()) {
+            m_calendarTimeZone = TimeZone.getDefault();
+        } else {
+            m_calendarTimeZone = TimeZone.getTimeZone(timeZoneId.trim());
+        }
+        refreshDateFormats();
+    }
+
+    /**
+     * @return the time zone used for Jalali presentation and parsing
+     */
+    public static TimeZone getCalendarTimeZone() {
+        return m_calendarTimeZone;
+    }
+
+    /**
      *
      * @param pattern
      */
     public static void setDatePattern(String pattern) {
-        if (pattern == null || pattern.equals("")) {
-            m_dateformat = DateFormat.getDateInstance();
+        m_datePattern = pattern;
+        if (m_calendarMode == CalendarMode.JALALI) {
+            m_dateformat = new JalaliDateFormat(
+                    defaultPattern(pattern, "dd MMM yyyy"),
+                    m_persianDigits,
+                    m_calendarTimeZone);
+        } else if (pattern == null || pattern.equals("")) {
+            m_dateformat = new SimpleDateFormat("dd MMM yyyy");
         } else {
             m_dateformat = new SimpleDateFormat(pattern);
         }
@@ -175,8 +286,14 @@ public abstract class Formats {
      * @param pattern
      */
     public static void setTimePattern(String pattern) {
-        if (pattern == null || pattern.equals("")) {
-            m_timeformat = DateFormat.getTimeInstance();
+        m_timePattern = pattern;
+        if (m_calendarMode == CalendarMode.JALALI) {
+            m_timeformat = new JalaliDateFormat(
+                    defaultPattern(pattern, "HH:mm:ss"),
+                    m_persianDigits,
+                    m_calendarTimeZone);
+        } else if (pattern == null || pattern.equals("")) {
+            m_timeformat = new SimpleDateFormat("HH:mm:ss");
         } else {
             m_timeformat = new SimpleDateFormat(pattern);
         }
@@ -187,11 +304,21 @@ public abstract class Formats {
      * @param pattern
      */
     public static void setDateTimePattern(String pattern) {
-        if (pattern == null || pattern.equals("")) {
-            m_datetimeformat = DateFormat.getDateTimeInstance();
+        m_datetimePattern = pattern;
+        if (m_calendarMode == CalendarMode.JALALI) {
+            m_datetimeformat = new JalaliDateFormat(
+                    defaultPattern(pattern, "dd MMM yyyy HH:mm:ss"),
+                    m_persianDigits,
+                    m_calendarTimeZone);
+        } else if (pattern == null || pattern.equals("")) {
+            m_datetimeformat = new SimpleDateFormat("dd MMM yyyy HH:mm:ss");
         } else {
             m_datetimeformat = new SimpleDateFormat(pattern);
         }
+    }
+
+    private static String defaultPattern(String pattern, String fallback) {
+        return pattern == null || pattern.trim().isEmpty() ? fallback : pattern;
     }
     
     /**
@@ -395,11 +522,14 @@ public abstract class Formats {
 		     private static final class FormatsHOURMIN extends Formats {
                          @Override
 	protected String formatValueInt(Object value) {
-	return m_hourminformat.format(value);
+        String formatted = m_hourminformat.format(value);
+        return m_calendarMode == CalendarMode.JALALI && m_persianDigits
+                ? JalaliDateUtils.toPersianDigits(formatted)
+                : formatted;
 }
                          @Override
 	protected Date parseValueInt(String value) throws ParseException {
-	 return m_hourminformat.parse(value);
+	 return m_hourminformat.parse(JalaliDateUtils.normalizeDigits(value));
 	 }
                          @Override
                          public int getAlignment() {
@@ -416,6 +546,10 @@ public abstract class Formats {
              @Override
          protected String formatValueInt(Object value) {
 
+             if (m_calendarMode == CalendarMode.JALALI) {
+                 return JalaliDateUtils.format((Date) value, "dd-MM-yyyy",
+                         m_persianDigits, m_calendarTimeZone);
+             }
              return m_simpledate.format(value);
 
  }
@@ -423,6 +557,9 @@ public abstract class Formats {
              @Override
          protected Date parseValueInt(String value) throws ParseException {
 
+             if (m_calendarMode == CalendarMode.JALALI) {
+                 return JalaliDateUtils.parse(value, "dd-MM-yyyy", m_calendarTimeZone);
+             }
              return m_simpledate.parse(value);
 
          }

@@ -59,7 +59,7 @@ public class KitchenDisplay {
      * @param attributes
      */
     public void addRecord(String ID, String table, String pickupID, String product, String multiply, String attributes){
-        DateFormat dateFormat = new SimpleDateFormat("HH:mm:ss");
+        DateFormat dateFormat = new SimpleDateFormat("HH:mm:ss", java.util.Locale.US);
         Date date = new Date();
      
      try{

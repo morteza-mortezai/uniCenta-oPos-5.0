@@ -26,3 +26,6 @@ cd target && ./start.sh
 ```
 
 The `-o -llr` flags avoid the broken Aliyun cache. Fixing `~/.m2/settings.xml` permanently would make a plain `mvn clean package` work as well.
+
+# open insatalled version
+/opt/unicenta-opos/bin/unicenta-opos

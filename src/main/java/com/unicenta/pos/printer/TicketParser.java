@@ -21,6 +21,9 @@ package com.unicenta.pos.printer;
 
 import com.unicenta.basic.BasicException;
 import com.unicenta.data.loader.LocalRes;
+import com.unicenta.format.CalendarMode;
+import com.unicenta.format.Formats;
+import com.unicenta.format.JalaliDateUtils;
 import com.unicenta.pos.forms.DataLogicSystem;
 import com.unicenta.pos.ticket.TicketInfo;
 import java.applet.Applet;
@@ -30,8 +33,6 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.Reader;
 import java.io.StringReader;
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
 import java.util.Base64;
 import java.util.Calendar;
 import java.util.Date;
@@ -79,7 +80,6 @@ public class TicketParser extends DefaultHandler {
     private static final int OUTPUT_TICKET = 2;
     private static final int OUTPUT_FISCAL = 3;
     private DevicePrinter m_oOutputPrinter;   
-    private DateFormat df= new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
     private Date today;
     private String cUser;
     private String ticketId;
@@ -165,13 +165,21 @@ public class TicketParser extends DefaultHandler {
         m_oOutputPrinter = null;
     }
 
+    private String printable(String value) {
+        if (Formats.getCalendarMode() == CalendarMode.JALALI
+                && !Formats.isPrintPersianDigits()) {
+            return JalaliDateUtils.toLatinDigits(value);
+        }
+        return value;
+    }
+
     @Override
     public void endDocument() throws SAXException {
     }
     
     @Override
     public void startElement(String uri, String localName, String qName, Attributes attributes) throws SAXException{       
-        String openDate = df.format(today);
+        String openDate = Formats.TIMESTAMP.formatValue(today);
         Date dNow = new Date();
         
         switch (m_iOutputType) {
@@ -366,20 +374,21 @@ public class TicketParser extends DefaultHandler {
                 m_oOutputPrinter.printBarCode(bctype, bcposition, text.toString());
                 text = null;
             } else if ("text".equals(qName)) {
+                String printable = printable(text.toString());
                 if (m_iTextLength > 0) {
                     switch(m_iTextAlign) {
                     case DevicePrinter.ALIGN_RIGHT:
-                        m_oOutputPrinter.printText(m_iTextStyle, DeviceTicket.alignRight(text.toString(), m_iTextLength));
+                        m_oOutputPrinter.printText(m_iTextStyle, DeviceTicket.alignRight(printable, m_iTextLength));
                         break;
                     case DevicePrinter.ALIGN_CENTER:
-                        m_oOutputPrinter.printText(m_iTextStyle, DeviceTicket.alignCenter(text.toString(), m_iTextLength));
+                        m_oOutputPrinter.printText(m_iTextStyle, DeviceTicket.alignCenter(printable, m_iTextLength));
                         break;
                     default: // DevicePrinter.ALIGN_LEFT
-                        m_oOutputPrinter.printText(m_iTextStyle, DeviceTicket.alignLeft(text.toString(), m_iTextLength));
+                        m_oOutputPrinter.printText(m_iTextStyle, DeviceTicket.alignLeft(printable, m_iTextLength));
                         break;
                     }
                 } else {
-                    m_oOutputPrinter.printText(m_iTextStyle, text.toString());
+                    m_oOutputPrinter.printText(m_iTextStyle, printable);
                 }
                 text = null;
             } else if ("line".equals(qName)) {

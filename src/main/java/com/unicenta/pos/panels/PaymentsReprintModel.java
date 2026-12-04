@@ -21,7 +21,9 @@ package com.unicenta.pos.panels;
 
 import com.unicenta.basic.BasicException;
 import com.unicenta.data.loader.*;
+import com.unicenta.format.CalendarMode;
 import com.unicenta.format.Formats;
+import com.unicenta.format.JalaliDateUtils;
 import com.unicenta.pos.forms.AppLocal;
 import com.unicenta.pos.forms.AppView;
 import com.unicenta.pos.util.StringUtils;
@@ -434,7 +436,7 @@ public class PaymentsReprintModel {
    * @return
    */
   public String getDateStartDerby() {
-    SimpleDateFormat ndf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+    SimpleDateFormat ndf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US);
     return ndf.format(m_dDateStart);
   }
 
@@ -469,52 +471,60 @@ public class PaymentsReprintModel {
    * @return
    */
   public String printDateStart() {
-//        return Formats.TIMESTAMP.formatValue(m_dDateStart);
-    return m_dDateStart;
+    return formatPrintDate(m_dDateStart);
   }
 
   public String reformDateStart() {
-
-    SimpleDateFormat sdfIn = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-    SimpleDateFormat sdfOut = new SimpleDateFormat("dd MMM yyyy HH:mm:ss");
-    String input = m_dDateStart;
-    Date date = null;
-    try {
-      date = sdfIn.parse(input);
-    } catch (ParseException ex) {
-      log.error(ex.getMessage());
-    }
-
-//        System.out.println(sdfOut.format(date));        
-    m_dDateStart = sdfOut.format(date);
-
+    m_dDateStart = reformDbDate(m_dDateStart);
     return m_dDateStart;
   }
 
   public String reformDateEnd() {
+    m_dDateEnd = reformDbDate(m_dDateEnd);
+    return m_dDateEnd;
+  }
 
-    SimpleDateFormat sdfIn = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-    SimpleDateFormat sdfOut = new SimpleDateFormat("dd MMM yyyy HH:mm:ss");
-    String input = m_dDateEnd;
-    Date date = null;
+  private String formatPrintDate(String value) {
+    if (Formats.getCalendarMode() != CalendarMode.JALALI) {
+      return value;
+    }
+    Date date = parseDbDate(value);
+    if (date == null) {
+      return value;
+    }
+    return JalaliDateUtils.format(date, "dd MMM yyyy HH:mm:ss",
+            Formats.isPersianDigits(), Formats.getCalendarTimeZone());
+  }
+
+  private String reformDbDate(String value) {
+    Date date = parseDbDate(value);
+    if (date == null) {
+      return value;
+    }
+    if (Formats.getCalendarMode() == CalendarMode.JALALI) {
+      return JalaliDateUtils.format(date, "dd MMM yyyy HH:mm:ss",
+              Formats.isPersianDigits(), Formats.getCalendarTimeZone());
+    }
+    return new SimpleDateFormat("dd MMM yyyy HH:mm:ss").format(date);
+  }
+
+  private Date parseDbDate(String value) {
+    if (value == null || value.trim().isEmpty()) {
+      return null;
+    }
     try {
-      date = sdfIn.parse(input);
+      return new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US).parse(value);
     } catch (ParseException ex) {
       log.error(ex.getMessage());
+      return null;
     }
-
-//        System.out.println(sdfOut.format(date));        
-    m_dDateEnd = sdfOut.format(date);
-
-    return m_dDateEnd;
   }
 
   /**
    * @return
    */
   public String printDateEnd() {
-//        return Formats.TIMESTAMP.formatValue(m_dDateEnd);
-    return m_dDateEnd;
+    return formatPrintDate(m_dDateEnd);
   }
 
   /**

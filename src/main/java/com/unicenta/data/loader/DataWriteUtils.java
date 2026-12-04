@@ -119,7 +119,7 @@ public class DataWriteUtils {
         if (dValue == null) {
             return "NULL";
         } else {
-            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US);
             String date = sdf.format(dValue);
             return "'"+date+"'";
         }

@@ -88,6 +88,10 @@ public class StartPOS {
       Formats.setDoublePattern(config.getProperty("format.double"));
       Formats.setCurrencyPattern(config.getProperty("format.currency"));
       Formats.setPercentPattern(config.getProperty("format.percent"));
+      Formats.setCalendarMode(config.getProperty("format.calendar"));
+      Formats.setCalendarDigits(config.getProperty("format.calendar.digits"));
+      Formats.setPrintDigits(config.getProperty("format.print.digits"));
+      Formats.setCalendarTimeZone(config.getProperty("format.calendar.timezone"));
       Formats.setDatePattern(config.getProperty("format.date"));
       Formats.setTimePattern(config.getProperty("format.time"));
       Formats.setDateTimePattern(config.getProperty("format.datetime"));

@@ -157,7 +157,7 @@ public class SupplierTransaction {
                 String supplierId = dr.getString(6);                
 
 
-                SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd hh:mm:ss");
+                SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd hh:mm:ss", java.util.Locale.US);
                 Date date = null;
                 try {
                     date = formatter.parse(dateValue);

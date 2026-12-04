@@ -19,6 +19,9 @@
 
 package com.unicenta.beans;
 
+import com.unicenta.format.CalendarMode;
+import com.unicenta.format.Formats;
+import com.unicenta.format.JalaliDateUtils;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -139,6 +142,34 @@ public class JCalendarPanel extends javax.swing.JPanel {
         if (m_date == null) {
             m_jLblMonth.setEnabled(isEnabled());
             m_jLblMonth.setText(null);
+        } else if (isJalali()) {
+            TimeZone timeZone = Formats.getCalendarTimeZone();
+            int[] jalali = JalaliDateUtils.toJalaliFields(m_date, timeZone);
+
+            m_jLblMonth.setEnabled(isEnabled());
+            String year = String.valueOf(jalali[0]);
+            m_jLblMonth.setText(JalaliDateUtils.getMonthName(jalali[1]) + " "
+                    + (Formats.isPersianDigits()
+                            ? JalaliDateUtils.toPersianDigits(year) : year));
+
+            int length = JalaliDateUtils.lengthOfMonth(jalali[0], jalali[1]);
+            Date firstDay = JalaliDateUtils.toDate(jalali[0], jalali[1], 1,
+                    jalali[3], jalali[4], jalali[5], timeZone);
+            int column = JalaliDateUtils.getWeekdayColumn(firstDay, timeZone);
+
+            for (int day = 1; day <= length; day++) {
+                int index = column + day - 1;
+                if (index < 0 || index >= m_ListDates.length) {
+                    continue;
+                }
+                JButtonDate jAux = m_ListDates[index];
+                jAux.DateInf = JalaliDateUtils.toDate(jalali[0], jalali[1], day,
+                        jalali[3], jalali[4], jalali[5], timeZone);
+                jAux.setEnabled(isEnabled());
+                String text = String.valueOf(day);
+                jAux.setText(Formats.isPersianDigits()
+                        ? JalaliDateUtils.toPersianDigits(text) : text);
+            }
         } else {
             m_CalendarHelper.setTime(m_date);
             
@@ -162,6 +193,10 @@ public class JCalendarPanel extends javax.swing.JPanel {
         m_jCurrent = null;
     }
 
+    private static boolean isJalali() {
+        return Formats.getCalendarMode() == CalendarMode.JALALI;
+    }
+
     private void renderDay() {
         
         m_jBtnToday.setEnabled(isEnabled());
@@ -171,6 +206,30 @@ public class JCalendarPanel extends javax.swing.JPanel {
             m_jBtnMonthInc.setEnabled(isEnabled());
             m_jBtnYearDec.setEnabled(isEnabled());
             m_jBtnYearInc.setEnabled(isEnabled());
+        } else if (isJalali()) {
+            TimeZone timeZone = Formats.getCalendarTimeZone();
+
+            m_jBtnMonthDec.DateInf = JalaliDateUtils.plusMonths(m_date, -1, timeZone);
+            m_jBtnMonthDec.setEnabled(isEnabled());
+            m_jBtnMonthInc.DateInf = JalaliDateUtils.plusMonths(m_date, 1, timeZone);
+            m_jBtnMonthInc.setEnabled(isEnabled());
+
+            m_jBtnYearDec.DateInf = JalaliDateUtils.plusYears(m_date, -1, timeZone);
+            m_jBtnYearDec.setEnabled(isEnabled());
+            m_jBtnYearInc.DateInf = JalaliDateUtils.plusYears(m_date, 1, timeZone);
+            m_jBtnYearInc.setEnabled(isEnabled());
+
+            if(m_jCurrent != null) {
+                m_jCurrent.setForeground((Color)UIManager.getDefaults().get("TextPane.foreground"));
+                m_jCurrent.setBackground((Color)UIManager.getDefaults().get("TextPane.background"));
+                m_jCurrent.setBorder(null);
+            }
+
+            JButtonDate jAux = getLabelByDate(m_date);
+            jAux.setBackground((Color)UIManager.getDefaults().get("TextPane.selectionBackground"));
+            jAux.setForeground((Color)UIManager.getDefaults().get("TextPane.selectionForeground"));
+            jAux.setBorder(new LineBorder((Color)UIManager.getDefaults().get("TitledBorder.titleColor")));
+            m_jCurrent = jAux;
         } else {
             m_CalendarHelper.setTime(m_date);
 
@@ -205,6 +264,14 @@ public class JCalendarPanel extends javax.swing.JPanel {
 
     private JButtonDate getLabelByDate(Date d) {
         
+        if (isJalali()) {
+            TimeZone timeZone = Formats.getCalendarTimeZone();
+            int[] jalali = JalaliDateUtils.toJalaliFields(d, timeZone);
+            Date firstDay = JalaliDateUtils.toDate(jalali[0], jalali[1], 1, timeZone);
+            int column = JalaliDateUtils.getWeekdayColumn(firstDay, timeZone);
+            return m_ListDates[column + jalali[2] - 1];
+        }
+
         GregorianCalendar oCalRender = new GregorianCalendar();
         oCalRender.setTime(d);
         int iDayOfMonth = oCalRender.get(Calendar.DAY_OF_MONTH);
@@ -299,14 +366,21 @@ public class JCalendarPanel extends javax.swing.JPanel {
         DateFormat fmtWeekDay = new SimpleDateFormat("E");
         Calendar oCalRender = new GregorianCalendar();
         int iCol;
-        for (int j = 0; j < 7; j++) {
-            oCalRender.add(Calendar.DATE, 1);
-            iCol = oCalRender.get(Calendar.DAY_OF_WEEK) - oCalRender.getFirstDayOfWeek();
-            if (iCol < 0) {
-                iCol += 7;
+        if (isJalali()) {
+            String[] names = JalaliDateUtils.getWeekdayNames();
+            for (int j = 0; j < 7; j++) {
+                m_jDays[j].setText(names[j]);
             }
-            m_jDays[iCol].setText(fmtWeekDay.format(oCalRender.getTime()));
-        }      
+        } else {
+            for (int j = 0; j < 7; j++) {
+                oCalRender.add(Calendar.DATE, 1);
+                iCol = oCalRender.get(Calendar.DAY_OF_WEEK) - oCalRender.getFirstDayOfWeek();
+                if (iCol < 0) {
+                    iCol += 7;
+                }
+                m_jDays[iCol].setText(fmtWeekDay.format(oCalRender.getTime()));
+            }
+        }
     }
 
     

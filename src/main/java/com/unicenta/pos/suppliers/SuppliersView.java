@@ -39,7 +39,6 @@ import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.text.DecimalFormat;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -524,9 +523,7 @@ String rsn = AppLocal.getIntString("label.suptblHeaderCol5");
 
                 case 0:
                     Date transactionDate = supplierTransaction.getTransactionDate();
-                    SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd hh:mm:ss");
-                    String formattedDate = sdf.format(transactionDate);
-                    return formattedDate;
+                    return Formats.TIMESTAMP.formatValue(transactionDate);
                 case 1:
                     return supplierTransaction.getProductName();                    
                 case 2:

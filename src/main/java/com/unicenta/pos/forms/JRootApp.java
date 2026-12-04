@@ -62,7 +62,6 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.sql.*;
-import java.text.DateFormat;
 import java.util.Date;
 import java.util.*;
 import java.util.regex.Matcher;
@@ -189,8 +188,7 @@ public class JRootApp extends JPanel implements AppView, DeviceMonitorEventListe
   }
 
   private String getLineDate() {
-    DateFormat df = DateFormat.getDateInstance(DateFormat.DEFAULT, getDefaultLocale());
-    return df.format(new Date());
+    return Formats.DATE.formatValue(new Date());
   }
 
 

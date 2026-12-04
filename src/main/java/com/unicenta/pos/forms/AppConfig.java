@@ -327,10 +327,16 @@ public class AppConfig implements AppProperties {
   }
 
   private void setLocalProperties(Properties properties) {
-    Locale l = Locale.getDefault();
-    properties.setProperty("user.language", l.getLanguage());
-    properties.setProperty("user.country", l.getCountry());
-    properties.setProperty("user.variant", l.getVariant());
+    properties.setProperty("user.language", "fa");
+    properties.setProperty("user.country", "IR");
+    properties.setProperty("user.variant", "");
+    properties.setProperty("format.calendar", "jalali");
+    properties.setProperty("format.calendar.digits", "persian");
+    properties.setProperty("format.calendar.timezone", "Asia/Tehran");
+    properties.setProperty("format.currency", "# تومان");
+    properties.setProperty("format.date", "dd MMM yyyy");
+    properties.setProperty("format.time", "HH:mm:ss");
+    properties.setProperty("format.datetime", "dd MMM yyyy HH:mm:ss");
   }
 
   private void setPrinterProperties(Properties properties) {

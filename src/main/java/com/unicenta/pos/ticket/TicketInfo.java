@@ -22,7 +22,9 @@ import com.unicenta.basic.BasicException;
 import com.unicenta.data.loader.DataRead;
 import com.unicenta.data.loader.LocalRes;
 import com.unicenta.data.loader.SerializableRead;
+import com.unicenta.format.CalendarMode;
 import com.unicenta.format.Formats;
+import com.unicenta.format.JalaliDateUtils;
 import com.unicenta.pos.customers.CustomerInfoExt;
 import com.unicenta.pos.forms.AppConfig;
 import com.unicenta.pos.forms.AppLocal;
@@ -257,7 +259,12 @@ public final class TicketInfo implements SerializableRead, Externalizable {
 
         if (info == null) {
             if (m_iTicketId == 0) {
-                name.add("(" + m_dateformat.format(m_dDate) + " " 
+                String time = m_dateformat.format(m_dDate);
+                if (Formats.getCalendarMode() == CalendarMode.JALALI
+                        && Formats.isPersianDigits()) {
+                    time = JalaliDateUtils.toPersianDigits(time);
+                }
+                name.add("(" + time + " "
                         + Long.toString(m_dDate.getTime() % 1000) + ")");                
             } else {
                 name.add(Integer.toString(m_iTicketId));                

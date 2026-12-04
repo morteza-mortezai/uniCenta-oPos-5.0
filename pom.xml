@@ -254,6 +254,13 @@
       <artifactId>jasperreports-fonts</artifactId>
       <version>6.0.0</version>
     </dependency>
+    <!-- Explicit: used for the Jalali (Persian) calendar. JasperReports also
+         depends on ICU4J, but we do not want to rely on a transitive version. -->
+    <dependency>
+      <groupId>com.ibm.icu</groupId>
+      <artifactId>icu4j</artifactId>
+      <version>57.1</version>
+    </dependency>
     <dependency>
       <groupId>ar.com.fdvs</groupId>
       <artifactId>DynamicJasper-core-fonts</artifactId>

@@ -44,7 +44,6 @@ import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.text.DecimalFormat;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -614,9 +613,7 @@ public void resetTranxTable() {
                     return customerTransaction.getTicketId();                    
                 case 1:
                     Date transactionDate = customerTransaction.getTransactionDate();
-                    SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd hh:mm:ss");
-                    String formattedDate = sdf.format(transactionDate);
-                    return formattedDate;
+                    return Formats.TIMESTAMP.formatValue(transactionDate);
                 case 2:
                     return customerTransaction.getProductName();
                 case 3:
