@@ -85,7 +85,7 @@ public class JRootFrame extends javax.swing.JFrame implements AppMessage {
             add(m_rootapp, BorderLayout.CENTER);
 
             try {
-                this.setIconImage(ImageIO.read(JRootFrame.class.getResourceAsStream("/com/unicenta/images/favicon.png")));
+                this.setIconImage(ImageIO.read(JRootFrame.class.getResourceAsStream("/com/unicenta/images/vida-logo.png")));
             } catch (IOException e) {
             }
 

@@ -63,9 +63,6 @@
         <Component class="javax.swing.JLabel" name="poweredby">
           <Properties>
             <Property name="horizontalAlignment" type="int" value="4"/>
-            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/com/unicenta/images/poweredby_uni.png"/>
-            </Property>
             <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
               <Border info="org.netbeans.modules.form.compat2.border.EmptyBorderInfo">
                 <EmptyBorder bottom="0" left="5" right="5" top="0"/>
@@ -140,14 +137,14 @@
                 <Component class="javax.swing.JLabel" name="jLabel1">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Arial" size="14" style="0"/>
+                      <Font name="SansSerif" size="20" style="0"/>
                     </Property>
                     <Property name="horizontalAlignment" type="int" value="0"/>
                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                      <Image iconType="3" name="/com/unicenta/images/unicenta.png"/>
+                      <Image iconType="3" name="/com/unicenta/images/vida-logo.png"/>
                     </Property>
                     <Property name="text" type="java.lang.String" editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
-                      <Connection code="&quot;&lt;html&gt;&lt;center&gt;uniCenta oPOS - Touch Friendly Point of Sale&lt;br&gt;&quot; +&#xa;    &quot;Copyright \u00A9 2009-2017 uniCenta &lt;br&gt;&quot; +&#xa;    &quot;https://unicenta.com&lt;br&gt;&quot; +&#xa;    &quot;&lt;br&gt;&quot; +&#xa;    &quot;uniCenta oPOS is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.&lt;br&gt;&quot; +&#xa;    &quot;&lt;br&gt;&quot; +&#xa;    &quot;uniCenta oPOS is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.&lt;br&gt;&quot; +&#xa;    &quot;&lt;br&gt;&quot; +&#xa;    &quot;You should have received a copy of the GNU General Public License along with uniCenta oPOS.  If not, see http://www.gnu.org/licenses/&lt;br&gt;&quot; +&#xa;    &quot;&lt;/center&gt;&quot;" type="code"/>
+                      <Connection code="&quot;&lt;html&gt;&lt;table width='700' align='center' border='0' cellpadding='0' cellspacing='0'&gt;&lt;tr&gt;&lt;td align='right'&gt;&quot; +&#xa;    &quot;&lt;b&gt;آهو (Aho)&lt;/b&gt; — نرم‌افزار فروشگاهی&lt;br&gt;&quot; +&#xa;    &quot;&lt;b&gt;شرکت ویدا&lt;/b&gt;&lt;br&gt;&quot; +&#xa;    &quot;&lt;br&gt;&quot; +&#xa;    &quot;«آهو» یک صندوق فروش ساده، سریع و لمسی برای مدیریت فروشگاه شماست.&lt;br&gt;&quot; +&#xa;    &quot;&lt;br&gt;&quot; +&#xa;    &quot;&lt;b&gt;ویژگی‌های مهم:&lt;/b&gt;&lt;br&gt;&quot; +&#xa;    &quot;• فروش سریع و آسان با صفحه لمسی&lt;br&gt;&quot; +&#xa;    &quot;• مدیریت کالا، موجودی و قیمت‌گذاری&lt;br&gt;&quot; +&#xa;    &quot;• مدیریت مشتریان و سابقهٔ خرید&lt;br&gt;&quot; +&#xa;    &quot;• پشتیبانی از بارکدخوان، چاپگر فیش و کشوی پول&lt;br&gt;&quot; +&#xa;    &quot;• گزارش‌های فروش و مدیریت کاربران&lt;br&gt;&quot; +&#xa;    &quot;• رابط کاربری کاملاً فارسی&quot; +&#xa;    &quot;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/html&gt;&quot;" type="code"/>
                     </Property>
                     <Property name="alignmentX" type="float" value="0.5"/>
                     <Property name="horizontalTextPosition" type="int" value="0"/>

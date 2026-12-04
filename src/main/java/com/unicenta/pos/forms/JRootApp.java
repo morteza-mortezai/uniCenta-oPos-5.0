@@ -140,7 +140,13 @@ public class JRootApp extends JPanel implements AppView, DeviceMonitorEventListe
 
       DateTime m_datetime = getDateTime();
 
-      m_jLblTitle.setText(m_dlSystem.getResourceAsText("Window.Title"));
+      String windowTitle = m_dlSystem.getResourceAsText("Window.Title");
+      if (windowTitle == null
+              || windowTitle.isEmpty()
+              || windowTitle.toLowerCase().contains("unicenta")) {
+        windowTitle = "آهو - نرمافزار فروشگاهی";
+      }
+      m_jLblTitle.setText(windowTitle);
       m_jLblTitle.repaint();
       jLabel2.setText("  " + m_date + " " + m_clock);
 /*
@@ -518,7 +524,7 @@ public class JRootApp extends JPanel implements AppView, DeviceMonitorEventListe
     String newLogo = m_props.getProperty("start.logo");
     if (newLogo != null) {
       if ("".equals(newLogo)) {
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/unicenta/images/logo.png")));
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/unicenta/images/vida-logo.png")));
       } else {
         jLabel1.setIcon(new javax.swing.ImageIcon(newLogo));
       }
@@ -527,16 +533,20 @@ public class JRootApp extends JPanel implements AppView, DeviceMonitorEventListe
     String newText = m_props.getProperty("start.text");
     if (newText != null) {
       if (newText.equals("")) {
-        jLabel1.setText("<html><center>uniCenta oPOS - Touch Friendly Point of Sale<br>" +
-                "Copyright \u00A9  uniCenta <br>" +
-                "https://unicenta.com/<br>" +
-                "<br>" +
-                "uniCenta oPOS is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.<br>" +
-                "<br>" +
-                "uniCenta oPOS is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.<br>" +
-                "<br>" +
-                "You should have received a copy of the GNU General Public License along with uniCenta oPOS.  If not, see http://www.gnu.org/licenses/<br>" +
-                "</center>");
+        jLabel1.setText("<html><table width='700' align='center' border='0' cellpadding='0' cellspacing='0'><tr><td align='right'>"
+                + "<b>آهو (Aho)</b> — نرم‌افزار فروشگاهی<br>"
+                + "<b>شرکت ویدا</b><br>"
+                + "<br>"
+                + "«آهو» یک صندوق فروش ساده، سریع و لمسی برای مدیریت فروشگاه شماست.<br>"
+                + "<br>"
+                + "<b>ویژگی‌های مهم:</b><br>"
+                + "• فروش سریع و آسان با صفحه لمسی<br>"
+                + "• مدیریت کالا، موجودی و قیمت‌گذاری<br>"
+                + "• مدیریت مشتریان و سابقهٔ خرید<br>"
+                + "• پشتیبانی از بارکدخوان، چاپگر فیش و کشوی پول<br>"
+                + "• گزارش‌های فروش و مدیریت کاربران<br>"
+                + "• رابط کاربری کاملاً فارسی"
+                + "</td></tr></table></html>");
 
       } else {
         try {
@@ -1009,7 +1019,6 @@ public class JRootApp extends JPanel implements AppView, DeviceMonitorEventListe
     m_jPanelTitle.add(m_jLblTitle, java.awt.BorderLayout.CENTER);
 
     poweredby.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-    poweredby.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/unicenta/images/poweredby_uni.png"))); // NOI18N
     poweredby.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 5, 0, 5));
     poweredby.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
     poweredby.setMaximumSize(new java.awt.Dimension(180, 34));
@@ -1031,19 +1040,23 @@ public class JRootApp extends JPanel implements AppView, DeviceMonitorEventListe
 
     jPanel4.setLayout(new javax.swing.BoxLayout(jPanel4, javax.swing.BoxLayout.Y_AXIS));
 
-    jLabel1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+    jLabel1.setFont(new java.awt.Font("SansSerif", 0, 20)); // NOI18N
     jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-    jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/unicenta/images/unicenta.png"))); // NOI18N
-    jLabel1.setText("<html><center>uniCenta oPOS - Touch Friendly Point of Sale<br>" +
-            "Copyright \u00A9 2009-2017 uniCenta <br>" +
-            "https://unicenta.com<br>" +
-            "<br>" +
-            "uniCenta oPOS is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.<br>" +
-            "<br>" +
-            "uniCenta oPOS is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.<br>" +
-            "<br>" +
-            "You should have received a copy of the GNU General Public License along with uniCenta oPOS.  If not, see http://www.gnu.org/licenses/<br>" +
-            "</center>");
+    jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/unicenta/images/vida-logo.png"))); // NOI18N
+    jLabel1.setText("<html><table width='700' align='center' border='0' cellpadding='0' cellspacing='0'><tr><td align='right'>"
+            + "<b>آهو (Aho)</b> — نرم‌افزار فروشگاهی<br>"
+            + "<b>شرکت ویدا</b><br>"
+            + "<br>"
+            + "«آهو» یک صندوق فروش ساده، سریع و لمسی برای مدیریت فروشگاه شماست.<br>"
+            + "<br>"
+            + "<b>ویژگی‌های مهم:</b><br>"
+            + "• فروش سریع و آسان با صفحه لمسی<br>"
+            + "• مدیریت کالا، موجودی و قیمت‌گذاری<br>"
+            + "• مدیریت مشتریان و سابقهٔ خرید<br>"
+            + "• پشتیبانی از بارکدخوان، چاپگر فیش و کشوی پول<br>"
+            + "• گزارش‌های فروش و مدیریت کاربران<br>"
+            + "• رابط کاربری کاملاً فارسی"
+            + "</td></tr></table></html>");
     jLabel1.setAlignmentX(0.5F);
     jLabel1.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
     jLabel1.setMaximumSize(new java.awt.Dimension(800, 1024));
