@@ -1,60 +1,60 @@
 # uniCenta oPOS — Project Context
 
-## Over dit project
+## About this project
 
-Fork van uniCenta oPOS (open source POS-systeem) voor HSC Jeka, een honkbal/softbalvereniging in Breda.
+Fork of uniCenta oPOS (open source POS system) for HSC Jeka, a baseball/softball club in Breda.
 
-- **Taal**: Java 11
+- **Language**: Java 11
 - **UI**: JavaFX 11 + Swing + FlatLaf
 - **Build**: Maven (`mvn clean package`)
-- **Database**: MariaDB (primair), MySQL, PostgreSQL, Derby, SQLite
-- **Licentie**: GPL v3
+- **Database**: MariaDB (primary), MySQL, PostgreSQL, Derby, SQLite
+- **License**: GPL v3
 - **Entry point**: `com.unicenta.pos.forms.StartPOS`
 
-## Conventies
+## Conventions
 
-- Communicatie en documentatie in het Nederlands
-- Commit messages in het Nederlands
-- Code en variabelenamen in het Engels (bestaande conventie volgen)
-- Geen onnodige refactoring van upstream code
+- Communication and documentation in Dutch
+- Commit messages in Dutch
+- Code and variable names in English (follow existing convention)
+- No unnecessary refactoring of upstream code
 
-## Bouwen
+## Building
 
 ```bash
 mvn clean package
 java -jar ./target/unicentaopos.jar
 ```
 
-## Testen
+## Testing
 
 ```bash
-mvn test                          # Alle tests
-mvn test -Dtest=ClassName         # Specifieke testklasse
-open target/site/jacoco/index.html # Coverage rapport (na mvn test)
+mvn test                          # All tests
+mvn test -Dtest=ClassName         # Specific test class
+open target/site/jacoco/index.html # Coverage report (after mvn test)
 ```
 
 - JUnit 4 + Mockito 4.2 + JaCoCo coverage
-- Tests in `src/test/java/com/unicenta/` — spiegelt main structuur
-- Codecov badge + CI check op elke PR
+- Tests in `src/test/java/com/unicenta/` — mirrors the main structure
+- Codecov badge + CI check on every PR
 
-## Structuur
+## Structure
 
-- `src/main/java/com/unicenta/pos/` — POS kernmodules
+- `src/main/java/com/unicenta/pos/` — POS core modules
 - `src/main/java/com/unicenta/data/` — Data-access layer
-- `src/main/java/com/unicenta/beans/` — UI-componenten
-- `src/main/resources/` — Rapporten, templates, lokalisaties
-- `src/scripts/` — Start- en configuratiescripts (bash/bat)
-- `.planning/codebase/` — Architectuur- en codebasis-documentatie
+- `src/main/java/com/unicenta/beans/` — UI components
+- `src/main/resources/` — Reports, templates, localizations
+- `src/scripts/` — Start and configuration scripts (bash/bat)
+- `.planning/codebase/` — Architecture and codebase documentation
 
 ## CI/CD
 
 - GitHub Actions: `ci.yml` (build + test + Codecov), `semgrep.yml` (SAST)
-- Branch protection op `main` — altijd via PR
-- CodeRabbit automatische code review op PRs
+- Branch protection on `main` — always via PR
+- CodeRabbit automatic code review on PRs
 
 ## Gotchas
 
-- App vereist database (MariaDB/MySQL) om te starten — zonder DB geen UI
-- `mockito-junit-jupiter` staat in pom.xml maar is ongebruikt (alle tests JUnit 4)
-- Logging config is `logback.groovy` (Groovy DSL), niet XML
-- `src/scripts/` zijn start scripts, niet SQL database scripts
+- The app requires a database (MariaDB/MySQL) to start — no DB, no UI
+- `mockito-junit-jupiter` is in pom.xml but unused (all tests are JUnit 4)
+- Logging config is `logback.groovy` (Groovy DSL), not XML
+- `src/scripts/` are start scripts, not SQL database scripts

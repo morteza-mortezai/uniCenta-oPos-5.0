@@ -1,35 +1,35 @@
-# Gedragscode
+# Code of Conduct
 
-## Onze belofte
+## Our Pledge
 
-Wij als leden, bijdragers en beheerders beloven deelname aan ons project en onze community een intimidatievrije ervaring te maken voor iedereen, ongeacht leeftijd, lichaamsomvang, zichtbare of onzichtbare handicap, etniciteit, geslachtskenmerken, genderidentiteit en -expressie, ervaringsniveau, opleiding, sociaaleconomische status, nationaliteit, persoonlijk voorkomen, ras, religie of seksuele identiteit en oriëntatie.
+We as members, contributors, and maintainers pledge to make participation in our project and our community a harassment-free experience for everyone, regardless of age, body size, visible or invisible disability, ethnicity, sex characteristics, gender identity and expression, level of experience, education, socio-economic status, nationality, personal appearance, race, religion, or sexual identity and orientation.
 
-## Onze normen
+## Our Standards
 
-Voorbeelden van gedrag dat bijdraagt aan een positieve omgeving:
+Examples of behavior that contributes to a positive environment:
 
-- Gebruik van gastvrije en inclusieve taal
-- Respectvol omgaan met verschillende standpunten en ervaringen
-- Constructieve feedback geven en ontvangen
-- Focussen op wat het beste is voor de community
-- Empathie tonen naar andere communityleden
+- Using welcoming and inclusive language
+- Being respectful of differing viewpoints and experiences
+- Giving and receiving constructive feedback
+- Focusing on what is best for the community
+- Showing empathy towards other community members
 
-Voorbeelden van onacceptabel gedrag:
+Examples of unacceptable behavior:
 
-- Gebruik van seksueel getinte taal of beelden
-- Trollen, beledigende opmerkingen en persoonlijke of politieke aanvallen
-- Publieke of privé-intimidatie
-- Publiceren van privé-informatie van anderen zonder toestemming
-- Ander gedrag dat redelijkerwijs als ongepast kan worden beschouwd
+- The use of sexualized language or imagery
+- Trolling, insulting comments, and personal or political attacks
+- Public or private intimidation
+- Publishing others' private information without permission
+- Other conduct which could reasonably be considered inappropriate
 
-## Handhaving
+## Enforcement
 
-Gevallen van onacceptabel gedrag kunnen worden gemeld aan de projectbeheerders via **conduct@hscjeka.nl**. Alle klachten worden beoordeeld en onderzocht en resulteren in een reactie die passend wordt geacht. Projectbeheerders zijn verplicht tot vertrouwelijkheid ten aanzien van de melder.
+Instances of unacceptable behavior may be reported to the project maintainers via **conduct@hscjeka.nl**. All complaints will be reviewed and investigated and will result in a response that is deemed appropriate. Project maintainers are obligated to maintain confidentiality with regard to the reporter.
 
-## Toepassing
+## Scope
 
-Deze gedragscode is van toepassing binnen alle projectruimtes en ook wanneer iemand het project of de community officieel vertegenwoordigt in openbare ruimtes.
+This code of conduct applies within all project spaces, and also when an individual is officially representing the project or the community in public spaces.
 
-## Bronvermelding
+## Attribution
 
-Deze gedragscode is gebaseerd op de [Contributor Covenant](https://www.contributor-covenant.org/), versie 2.1.
+This code of conduct is based on the [Contributor Covenant](https://www.contributor-covenant.org/), version 2.1.
